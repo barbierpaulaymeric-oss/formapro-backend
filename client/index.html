@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormaPro AI — Générateur de Programmes de Formation</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">FormaPro <span class="logo-ai">AI</span></span>
+      </div>
+      <p class="tagline">Générez des programmes de formation conformes Qualiopi en quelques clics</p>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container main">
+    <!-- Form Section -->
+    <section class="card form-section" id="formSection">
+      <h2 class="section-title">📋 Détails de la formation</h2>
+      <form id="generateForm" novalidate>
+        <div class="form-grid">
+          <!-- Titre -->
+          <div class="form-group full-width">
+            <label for="titre">Titre de la formation <span class="required">*</span></label>
+            <input type="text" id="titre" name="titre" placeholder="Ex : Maîtriser les fondamentaux du management d'équipe" required>
+          </div>
+
+          <!-- Domaine -->
+          <div class="form-group">
+            <label for="domaine">Domaine</label>
+            <select id="domaine" name="domaine">
+              <option value="Management & Leadership">Management & Leadership</option>
+              <option value="Ressources Humaines">Ressources Humaines</option>
+              <option value="Commercial & Vente">Commercial & Vente</option>
+              <option value="Marketing & Communication">Marketing & Communication</option>
+              <option value="Informatique & Digital">Informatique & Digital</option>
+              <option value="Comptabilité & Finance">Comptabilité & Finance</option>
+              <option value="Droit & Juridique">Droit & Juridique</option>
+              <option value="Sécurité & Prévention">Sécurité & Prévention</option>
+              <option value="Qualité & Processus">Qualité & Processus</option>
+              <option value="Langues">Langues</option>
+              <option value="Développement Personnel">Développement Personnel</option>
+              <option value="Santé & Bien-être">Santé & Bien-être</option>
+              <option value="Industrie & Technique">Industrie & Technique</option>
+              <option value="Hôtellerie & Restauration">Hôtellerie & Restauration</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+
+          <!-- Format -->
+          <div class="form-group">
+            <label for="format">Format</label>
+            <select id="format" name="format">
+              <option value="présentiel">Présentiel</option>
+              <option value="distanciel">Distanciel</option>
+              <option value="hybride">Hybride</option>
+            </select>
+          </div>
+
+          <!-- Durée -->
+          <div class="form-group">
+            <label for="dureeHeures">Durée (heures)</label>
+            <input type="number" id="dureeHeures" name="dureeHeures" min="1" max="500" value="14" placeholder="14">
+          </div>
+
+          <!-- Jours -->
+          <div class="form-group">
+            <label for="jours">Nombre de jours</label>
+            <input type="number" id="jours" name="jours" min="1" max="60" value="2" placeholder="2">
+          </div>
+
+          <!-- Niveau -->
+          <div class="form-group">
+            <label for="niveau">Niveau</label>
+            <select id="niveau" name="niveau">
+              <option value="Débutant">Débutant</option>
+              <option value="Intermédiaire" selected>Intermédiaire</option>
+              <option value="Avancé">Avancé</option>
+              <option value="Expert">Expert</option>
+              <option value="Tous niveaux">Tous niveaux</option>
+            </select>
+          </div>
+
+          <!-- Max participants -->
+          <div class="form-group">
+            <label for="maxParticipants">Participants max</label>
+            <input type="number" id="maxParticipants" name="maxParticipants" min="1" max="100" value="12" placeholder="12">
+          </div>
+
+          <!-- Public visé -->
+          <div class="form-group full-width">
+            <label for="publicVise">Public visé</label>
+            <input type="text" id="publicVise" name="publicVise" placeholder="Ex : Managers de proximité, chefs d'équipe, responsables de service">
+          </div>
+
+          <!-- Prérequis -->
+          <div class="form-group full-width">
+            <label for="prerequis">Prérequis</label>
+            <input type="text" id="prerequis" name="prerequis" placeholder="Ex : Expérience de 6 mois minimum en gestion d'équipe">
+          </div>
+
+          <!-- Objectifs -->
+          <div class="form-group full-width">
+            <label for="objectifs">Objectifs pédagogiques <span class="required">*</span></label>
+            <textarea id="objectifs" name="objectifs" rows="4" placeholder="Ex : À l'issue de la formation, le stagiaire sera capable de :&#10;- Identifier les différents styles de management&#10;- Adapter sa communication en fonction des profils&#10;- Conduire un entretien de recadrage" required></textarea>
+          </div>
+
+          <!-- Notes -->
+          <div class="form-group full-width">
+            <label for="notes">Notes complémentaires</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Précisions, contraintes, souhaits particuliers..."></textarea>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group full-width">
+            <label for="email">Email <span class="hint">(pour le suivi — 3 générations gratuites/mois)</span></label>
+            <input type="email" id="email" name="email" placeholder="vous@organisme.fr">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-text">✨ Générer le programme</span>
+          <span class="btn-loading" style="display:none;">
+            <span class="spinner"></span> Génération en cours…
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Error -->
+    <div class="error-banner" id="errorBanner" style="display:none;">
+      <span class="error-icon">⚠️</span>
+      <span id="errorMessage"></span>
+      <button class="error-close" onclick="document.getElementById('errorBanner').style.display='none'">✕</button>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+      <div class="results-header">
+        <h2 class="section-title">📄 Programme généré</h2>
+        <div class="results-actions">
+          <button class="btn-secondary" onclick="exportAllAsText()">📥 Exporter tout en texte</button>
+          <button class="btn-secondary" onclick="generateNew()">🔄 Nouvelle génération</button>
+        </div>
+      </div>
+
+      <!-- Programme de Formation -->
+      <div class="card result-card" id="card-programme">
+        <div class="card-header">
+          <h3>📚 Programme de Formation</h3>
+          <button class="btn-copy" onclick="copySection('programme')">📋 Copier</button>
+        </div>
+        <div class="card-body" id="content-programme"></div>
+      </div>
+
+      <!-- Fiche Pédagogique -->
+      <div class="card result-card" id="card-fiche">
+        <div class="card-header">
+          <h3>📝 Fiche Pédagogique</h3>
+          <button class="btn-copy" onclick="copySection('fiche')">📋 Copier</button>
+        </div>
+        <div class="card-body" id="content-fiche"></div>
+      </div>
+
+      <!-- Déroulé Pédagogique -->
+      <div class="card result-card" id="card-deroule">
+        <div class="card-header">
+          <h3>📅 Déroulé Pédagogique</h3>
+          <button class="btn-copy" onclick="copySection('deroule')">📋 Copier</button>
+        </div>
+        <div class="card-body" id="content-deroule"></div>
+      </div>
+
+      <!-- Modalités d'Évaluation -->
+      <div class="card result-card" id="card-evaluation">
+        <div class="card-header">
+          <h3>✅ Modalités d'Évaluation</h3>
+          <button class="btn-copy" onclick="copySection('evaluation')">📋 Copier</button>
+        </div>
+        <div class="card-body" id="content-evaluation"></div>
+      </div>
+
+      <!-- Supports & Ressources -->
+      <div class="card result-card" id="card-supports">
+        <div class="card-header">
+          <h3>🛠️ Supports & Ressources</h3>
+          <button class="btn-copy" onclick="copySection('supports')">📋 Copier</button>
+        </div>
+        <div class="card-body" id="content-supports"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>FormaPro AI — Outil d'aide à la conception pédagogique conforme Qualiopi</p>
+      <p class="footer-sub">Les programmes générés sont des propositions à adapter par le responsable pédagogique.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
